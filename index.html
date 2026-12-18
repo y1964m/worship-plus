@@ -7,7 +7,19 @@
 <title>Worship+</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
+(function() {
+  try {
+    var saved = localStorage.getItem('worship_theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
 tailwind.config = {
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -266,6 +278,97 @@ input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
 .toast.success { background-color: var(--color-tag-bg); color: #1e3a5f; }
 .toast.error   { background-color: var(--color-rose-light); color: var(--color-rose-text); }
 .toast-icon    { flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+
+/* ── 다크 테마 오버라이드 ─────────────────────────────────── */
+html.dark body { background-color: #0f172a; color: #e2e8f0; }
+html.dark .bg-slate-50 { background-color: #0f172a; }
+html.dark .bg-white .bg-slate-50,
+html.dark .bg-slate-100 { background-color: #1e293b; }
+html.dark .bg-white { background-color: #1e293b; color: #e2e8f0; }
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-slate-800 { color: #f1f5f9; }
+html.dark .text-gray-700,
+html.dark .text-slate-700 { color: #cbd5e1; }
+html.dark .text-gray-600,
+html.dark .text-gray-500 { color: #94a3b8; }
+html.dark .text-gray-400 { color: #64748b; }
+html.dark .memo-card h3 { color: #f1f5f9 !important; }
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 { border-color: #334155; }
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #64748b; }
+html.dark #unified-search-bar { background-color: #1e293b; border-color: #475569; }
+html.dark #unified-search-bar input { background-color: transparent; color: #f1f5f9; }
+html.dark #search-panel { background-color: #1e293b; border-color: #334155; }
+html.dark .tag-input-container { background-color: #0f172a; border-color: #475569; }
+html.dark .tag-input-container input { background-color: transparent; color: #f1f5f9; }
+html.dark .tag,
+html.dark .tag-pill,
+html.dark .search-suggest-pill,
+html.dark .search-filter-chip {
+  background-color: #1e3a5f;
+  color: #93c5fd;
+  border-color: #2b4c7e;
+}
+html.dark .tag-pill .remove-tag-btn { color: #93c5fd; }
+html.dark .popular-pill:hover,
+html.dark .search-suggest-pill:hover { background-color: #264b7a; }
+html.dark .search-suggest-pill.active { background-color: var(--color-brand); color: #ffffff; }
+html.dark .search-suggest-pill:disabled:hover { background-color: #1e3a5f; }
+html.dark .search-chord-divider { background-color: #334155; }
+html.dark .search-suggest-add { border-color: #475569; color: #94a3b8; }
+html.dark .search-suggest-add:hover { border-color: #94a3b8; color: #e2e8f0; }
+html.dark .search-ac-item:hover,
+html.dark .hover\:bg-sky-50:hover { background-color: #273549; }
+html.dark .bg-sky-50 { background-color: rgba(124, 167, 230, 0.16); }
+html.dark .bg-sky-100 { background-color: #1e3a5f; }
+html.dark .bg-gray-200 { background-color: #334155; color: #e2e8f0; }
+html.dark .bg-gray-200:hover,
+html.dark .hover\:bg-gray-300:hover { background-color: #475569; }
+html.dark .bg-slate-200 { background-color: #334155; color: #e2e8f0; }
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-300:hover { background-color: #475569; }
+html.dark .sortable-chosen,
+html.dark .dragging { background-color: #26354d; }
+html.dark #songs-loader-overlay { background-color: rgba(15, 23, 42, 0.75); }
+html.dark #autocomplete-dropdown {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark #autocomplete-dropdown li:hover { background: #273549 !important; }
+html.dark .toast.success { background-color: #1e3a5f; color: #dbeafe; }
+html.dark .toast.error { background-color: #4c1d24; color: #fecdd3; }
+html.dark .flatpickr-calendar {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+html.dark .flatpickr-months .flatpickr-month,
+html.dark .flatpickr-current-month .flatpickr-monthDropdown-months,
+html.dark .flatpickr-weekdays,
+html.dark span.flatpickr-weekday {
+  background: #1e293b;
+  color: #e2e8f0;
+  fill: #e2e8f0;
+}
+html.dark .flatpickr-months .flatpickr-prev-month,
+html.dark .flatpickr-months .flatpickr-next-month { color: #cbd5e1; fill: #cbd5e1; }
+html.dark .flatpickr-day { color: #e2e8f0; }
+html.dark .flatpickr-day.prevMonthDay,
+html.dark .flatpickr-day.nextMonthDay { color: #475569; }
+html.dark .flatpickr-day:hover { background: #334155; border-color: #334155; }
+html.dark .flatpickr-day.today { border-color: var(--color-brand); }
+html.dark .flatpickr-day.sunday-red { color: #f87171; }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -288,10 +391,16 @@ input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
 <button id="nav-memos" class="nav-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-sky-500 hover:border-sky-300 transition-colors duration-200 sm:text-lg text-sm font-semibold">내 콘티</button>
 <button id="nav-search" class="nav-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-sky-500 hover:border-sky-300 transition-colors duration-200 sm:text-lg text-sm font-semibold">곡 검색</button>
 </nav>
+<div class="flex items-center gap-2">
+<button id="theme-toggle-btn" type="button" class="p-2 rounded-full text-gray-500 hover:text-sky-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="다크/라이트 테마 전환" title="테마 전환">
+    <svg class="theme-icon-sun h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+    <svg class="theme-icon-moon h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+</button>
 <button id="nav-profile" class="text-sm text-gray-600 hover:text-sky-500 font-medium flex items-center gap-2">
     <span id="profile-nickname-display" class="hidden sm:inline"></span>
     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0012 11z" clip-rule="evenodd" /></svg>
 </button>
+</div>
 </div>
 <div id="tab-content">
 <div id="list-view" class="view fade-in">
@@ -773,7 +882,13 @@ async function openProfileScreen(isNewUser = false) {
         <div class="space-y-8">
             <div class="flex justify-between items-center mt-2">
                  <h2 class="text-xl font-bold text-gray-900">내 프로필</h2>
-                 <button type="button" id="logout-btn" class="bg-slate-500 hover:bg-slate-600 text-white text-sm font-medium py-2 px-4 rounded-lg transition-colors ${isNewUser ? 'hidden' : ''}">로그아웃</button>
+                 <div class="flex items-center gap-2">
+                     <button type="button" id="profile-theme-toggle-btn" class="p-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-gray-700 transition-colors" aria-label="다크/라이트 테마 전환" title="테마 전환">
+                         <svg class="theme-icon-sun h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                         <svg class="theme-icon-moon h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                     </button>
+                     <button type="button" id="logout-btn" class="bg-slate-500 hover:bg-slate-600 text-white text-sm font-medium py-2 px-4 rounded-lg transition-colors ${isNewUser ? 'hidden' : ''}">로그아웃</button>
+                 </div>
             </div>
             
             <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg space-y-6">
@@ -848,6 +963,11 @@ async function openProfileScreen(isNewUser = false) {
     if (!isNewUser) {
         view.querySelector('#cancel-profile-btn').onclick = () => { switchScreen('main'); switchTab(currentTab); };
         view.querySelector('#logout-btn').onclick = handleLogout;
+    }
+    const profileThemeBtn = view.querySelector('#profile-theme-toggle-btn');
+    if (profileThemeBtn) {
+        profileThemeBtn.onclick = toggleTheme;
+        updateThemeToggleIcons();
     }
     view.querySelector('#save-profile-btn').onclick = handleProfileFormSubmit;
 
@@ -4439,9 +4559,37 @@ document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('input[type="date"]').forEach(function(input) {
     initFlatpickr(input);
   });
+  initThemeToggle();
   initAiSongSearch();
   initBackHandler();
 });
+
+// ── 다크 / 라이트 테마 토글 ──────────────────────────────────────
+function updateThemeToggleIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', !isDark));
+  document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', isDark));
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#7CA7E6');
+}
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  try { localStorage.setItem('worship_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  updateThemeToggleIcons();
+}
+
+function toggleTheme() {
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(next);
+}
+
+function initThemeToggle() {
+  updateThemeToggleIcons();
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn) btn.addEventListener('click', toggleTheme);
+}
 
 // ══════════════════════════════════════════════════════════════════
 //  뒤로가기 처리
